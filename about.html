@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeFit PRO - About Us</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* --- GLOBAL THEME & VARIABLES --- */
+        :root {
+            --bg-dark: #080c14;
+            --bg-glass: rgba(15, 23, 42, 0.85);
+            --neon-cyan: #00f2fe;
+            --neon-blue: #4facfe;
+            --border-cyan: rgba(0, 242, 254, 0.3);
+            --text-muted: #a0aec0;
+            --neon-glow: rgba(0, 242, 254, 0.35);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding-top: 80px;
+        }
+
+        /* --- NAVBAR STYLES --- */
+        .custom-navbar {
+            background: rgba(8, 12, 20, 0.85) !important;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(0, 242, 254, 0.25);
+            box-shadow: 0 4px 20px rgba(0, 242, 254, 0.15);
+            padding: 12px 0;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .custom-navbar .brand-name {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--neon-cyan) !important;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+        }
+
+        .custom-navbar .pulse-icon {
+            color: var(--neon-cyan);
+            filter: drop-shadow(0 0 8px var(--neon-cyan));
+        }
+
+        .custom-navbar .badge-pro {
+            background-color: var(--neon-cyan) !important;
+            color: #080c14 !important;
+            font-weight: 800;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.6);
+        }
+
+        .custom-navbar .nav-link {
+            color: var(--text-muted) !important;
+            font-weight: 500;
+            margin: 0 6px;
+            transition: all 0.3s ease;
+        }
+
+        .custom-navbar .nav-link:hover,
+        .custom-navbar .nav-link.active {
+            color: var(--neon-cyan) !important;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .custom-toggler {
+            border-color: rgba(0, 242, 254, 0.4) !important;
+        }
+
+        .btn-nav-login {
+            background: var(--neon-cyan) !important;
+            color: #080c14 !important;
+            font-weight: 700 !important;
+            border: none !important;
+            padding: 8px 22px !important;
+            border-radius: 50px !important;
+            box-shadow: 0 0 12px rgba(0, 242, 254, 0.5);
+            transition: all 0.3s ease-in-out !important;
+        }
+
+        .btn-nav-login:hover {
+            background-color: #003366 !important;
+            color: var(--neon-cyan) !important;
+            box-shadow: 0 0 25px var(--neon-cyan), 0 0 35px rgba(0, 242, 254, 0.6) !important;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background: rgba(8, 12, 20, 0.95);
+                border: 1px solid rgba(0, 242, 254, 0.3);
+                border-radius: 16px;
+                padding: 20px;
+                margin-top: 15px;
+            }
+        }
+
+        /* --- ABOUT US SECTION STYLES --- */
+        .about-hero {
+            padding: 60px 0 40px;
+            background: radial-gradient(circle at center, rgba(0, 242, 254, 0.08) 0%, transparent 75%);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-shadow: 0 0 15px var(--neon-glow);
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+
+        /* About Glass Cards */
+        .about-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-cyan);
+            border-radius: 20px;
+            padding: 35px 25px;
+            height: 100%;
+            transition: all 0.4s ease;
+        }
+
+        .about-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.25);
+        }
+
+        .about-icon {
+            font-size: 2.5rem;
+            color: var(--neon-cyan);
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px var(--neon-cyan));
+        }
+
+        .about-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .about-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* --- WHY CHOOSE US FEATURE CARDS --- */
+        .why-us-card {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid var(--border-cyan);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: left;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .why-us-card:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 20px var(--neon-glow);
+            transform: translateY(-4px);
+        }
+
+        .why-us-icon {
+            font-size: 2rem;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px var(--neon-glow);
+            margin-right: 15px;
+            display: inline-block;
+        }
+
+        .why-us-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .why-us-desc {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* Action Neon Button */
+        .btn-neon-action {
+            background: var(--neon-cyan);
+            color: #080c14 !important;
+            font-weight: 700;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px var(--neon-glow);
+            transition: all 0.3s ease;
+        }
+
+        .btn-neon-action:hover {
+            background-color: #003366 !important;
+            color: var(--neon-cyan) !important;
+            box-shadow: 0 0 25px var(--neon-cyan);
+            transform: translateY(-2px);
+        }
+
+        /* --- MODAL STYLES --- */
+        .custom-modal .modal-content {
+            background: rgba(12, 18, 30, 0.95);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--border-cyan);
+            border-radius: 24px;
+            color: #ffffff;
+            box-shadow: 0 0 40px rgba(0, 242, 254, 0.25);
+            overflow: hidden;
+        }
+
+        .custom-modal .modal-header {
+            border-bottom: 1px solid rgba(0, 242, 254, 0.2);
+        }
+
+        .custom-modal .modal-title {
+            color: var(--neon-cyan);
+            font-weight: 800;
+        }
+
+        .btn-close-neon {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        /* Vision Image inside Modal */
+        .vision-modal-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 1px solid var(--border-cyan);
+            margin-bottom: 20px;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.2);
+        }
+
+        /* --- FOOTER STYLES --- */
+        .footer {
+            background: rgba(8, 12, 20, 0.95);
+            border-top: 1px solid var(--border-cyan);
+            padding: 50px 0 20px;
+            color: var(--text-muted);
+            margin-top: 60px;
+        }
+
+        .footer h4 {
+            color: #ffffff;
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            color: var(--neon-cyan) !important;
+            font-weight: 800;
+        }
+
+        .footer-img {
+            max-height: 40px;
+            border-radius: 8px;
+            margin-right: 12px;
+            border: 1px solid var(--border-cyan);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--neon-cyan);
+            padding-left: 6px;
+        }
+
+        .footer i {
+            color: var(--neon-cyan);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--border-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--neon-cyan);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: var(--neon-cyan);
+            color: #080c14;
+            box-shadow: 0 0 15px var(--neon-cyan);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Navbar Section -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar">
+        <div class="container">
+            <a class="navbar-brand brand-name d-flex align-items-center" href="index.html">
+                <i class="fa-solid fa-heart-pulse pulse-icon me-2"></i>LifeFit
+                <span class="badge badge-pro fs-6 ms-2">PRO</span>
+            </a>
+
+            <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a href="index.html#home" class="nav-link"><i class="fa-solid fa-house me-1"></i>Home</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link active"><i class="fa-solid fa-chart-line me-1"></i>About</a></li>
+                    <li class="nav-item"><a href="index.html" class="nav-link"><i class="fa-solid fa-dumbbell me-1"></i>Programs</a></li>
+                    <li class="nav-item"><a href="bmi.html" class="nav-link"><i class="fa-solid fa-calculator me-1"></i>BMI Calculator</a></li>
+                    <li class="nav-item"><a href="tainer.html" class="nav-link"><i class="fa-solid fa-person-running me-1"></i>Planner</a></li>
+                    <li class="nav-item"><a href="index.html" class="nav-link"><i class="fa-solid fa-paper-plane me-1"></i>Contact</a></li>
+                </ul>
+
+                <a href="login.html" class="btn btn-nav-login ms-lg-3 mt-3 mt-lg-0">
+                    <i class="fa-solid fa-right-to-bracket me-1"></i> Login
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. About Us Hero Section -->
+    <section class="about-hero">
+        <div class="container text-center">
+
+            <h1 class="section-title">About LifeFit PRO</h1>
+            <p class="section-subtitle">Empowering individuals through tailored fitness blueprints, modern health calculators, and expert-guided training strategies.</p>
+
+            <!-- Key Features / Pillars Grid -->
+            <div class="row g-4 text-start mb-5">
+                
+                <!-- Pillar 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="about-card text-center">
+                        <i class="fa-solid fa-bullseye about-icon"></i>
+                        <h3>Our Mission</h3>
+                        <p>To revolutionize personal health tracking by providing instant, high-precision tools like BMI analysis and goal-oriented fitness routines directly to you.</p>
+                    </div>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="about-card text-center">
+                        <i class="fa-solid fa-microchip about-icon"></i>
+                        <h3>Smart Technology</h3>
+                        <p>We blend modern web capabilities with fitness science to deliver clean, fast, and intuitive planning features tailored for everyday use.</p>
+                    </div>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="col-lg-4 col-md-12">
+                    <div class="about-card text-center">
+                        <i class="fa-solid fa-users about-icon"></i>
+                        <h3>Community Driven</h3>
+                        <p>Whether your goal is rapid fat loss, hyper muscle growth, or maintaining overall stamina, our ecosystem adapts to every lifestyle.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Feature Highlights Section (Counters ki jagah) -->
+            <div class="row g-4 mb-5">
+                <div class="col-lg-3 col-md-6">
+                    <div class="why-us-card d-flex align-items-center">
+                        <i class="fa-solid fa-shield-halved why-us-icon"></i>
+                        <div>
+                            <div class="why-us-title">Custom Routines</div>
+                            <p class="why-us-desc">Targeted workout & diet structures.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="why-us-card d-flex align-items-center">
+                        <i class="fa-solid fa-bolt why-us-icon"></i>
+                        <div>
+                            <div class="why-us-title">Instant Metrics</div>
+                            <p class="why-us-desc">Real-time health calculations.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="why-us-card d-flex align-items-center">
+                        <i class="fa-solid fa-headset why-us-icon"></i>
+                        <div>
+                            <div class="why-us-title">Expert Guidance</div>
+                            <p class="why-us-desc">24/7 trainer access & tips.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="why-us-card d-flex align-items-center">
+                        <i class="fa-solid fa-chart-line why-us-icon"></i>
+                        <div>
+                            <div class="why-us-title">Track Progress</div>
+                            <p class="why-us-desc">Clear analytics for goals.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Trigger Button -->
+            <button class="btn btn-neon-action" data-bs-toggle="modal" data-bs-target="#visionModal">
+                <i class="fa-solid fa-eye me-2"></i> Read Our Future Vision
+            </button>
+
+        </div>
+    </section>
+
+    <!-- Vision Modal with Featured Image -->
+    <div class="modal fade custom-modal" id="visionModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fa-solid fa-rocket me-2"></i>LifeFit Vision
+                    </h5>
+                    <button type="button" class="btn-close btn-close-neon" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-start">
+                    <!-- Featured Image inside Vision Modal -->
+                    <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80" alt="Future Vision" class="vision-modal-img">
+                    
+                    <p style="color: var(--text-muted); line-height: 1.6;">
+                        At <strong>LifeFit PRO</strong>, we believe fitness should be accessible without complex hurdles. Our goal is to continuously integrate real-time health analytics, AI-assisted diet recommendations, and interactive trainer advisors to help thousands achieve sustainable results.
+                    </p>
+                    <div class="p-3 mt-3" style="background: rgba(0,242,254,0.08); border-left: 4px solid var(--neon-cyan); border-radius: 8px;">
+                        <small style="color: #ffffff;"><em>"Transformation begins with a single calculated step."</em></small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Neon Footer Section -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h4 class="footer-logo">
+                        <i class="fa-solid fa-heart-pulse me-2"></i>LifeFit
+                    </h4>
+                    <p>
+                        LifeFit helps you achieve a healthy lifestyle through fitness programs, BMI calculator, diet planner and professional health guidance.
+                    </p>
+                </div>
+
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html#home"><i class="fa-solid fa-house me-2"></i>Home</a></li>
+                        <li><a href="about.html"><i class="fa-solid fa-chart-line me-2"></i>About</a></li>
+                        <li><a href="index.html#fitness"><i class="fa-solid fa-dumbbell me-2"></i>Programs</a></li>
+                        <li><a href="index.html#diet"><i class="fa-solid fa-person-running me-2"></i>Diet</a></li>
+                        <li><a href="index.html#contact"><i class="fa-solid fa-paper-plane me-2"></i>Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4>Contact</h4>
+                    <p><i class="fa-solid fa-location-dot me-2"></i> Karachi, Pakistan</p>
+                    <p><i class="fa-solid fa-phone me-2"></i> +92 300 1234567</p>
+                    <p><i class="fa-solid fa-envelope me-2"></i> lifefit@gmail.com</p>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <hr style="border-color: rgba(0, 242, 254, 0.2); margin: 30px 0 20px;">
+
+            <div class="text-center">
+                <p class="mb-0">
+                    © 2026 LifeFit | Designed by Sawera Hashmi
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

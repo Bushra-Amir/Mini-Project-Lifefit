@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LifeFit Gym</title>
+
+ <!-- Primary SEO Meta Tags -->
+  <title>Life Fit | Premium Fitness Workouts, BMI Calculator & Health Tracker</title>
+  <meta name="title" content="Life Fit | Premium Fitness Workouts, BMI Calculator & Health Tracker">
+  <meta name="description" content="Transform your health with Life Fit. Access curated workout video guides, calculate your BMI with instant downloadable reports, and track your fitness journey online.">
+  <meta name="keywords" content="Life Fit, fitness tracker, BMI calculator, home workouts, upper body exercise, pre workout warmup, health and wellness, workout routines">
+  <meta name="author" content="Life Fit Team">
+  <meta name="robots" content="index, follow">
+
+  <!-- Theme & Mobile Integration -->
+  <meta name="theme-color" content="#121212"> <!-- Set to match dark theme background -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <!-- Open Graph / Facebook / WhatsApp / LinkedIn -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.yourdomain.com/">
+  <meta property="og:title" content="Life Fit | Premium Fitness Workouts & Health Tracker">
+  <meta property="og:description" content="Access guided video workouts, track your progress, and get instant BMI health reports on Life Fit. Start your journey today!">
+  <meta property="og:image" content="https://www.yourdomain.com/assets/images/og-preview.jpg"> <!-- Path to 1200x630 banner image -->
+
+  <!-- Twitter / X Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://www.yourdomain.com/">
+  <meta name="twitter:title" content="Life Fit | Premium Fitness Workouts & Health Tracker">
+  <meta name="twitter:description" content="Access guided video workouts, track your progress, and get instant BMI health reports on Life Fit. Start your journey today!">
+  <meta name="twitter:image" content="https://www.yourdomain.com/assets/images/og-preview.jpg">
+
+  <!-- Favicon Links (Optional but Recommended) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+
+     <!-- Bootstrap CDN link -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+     <!-- CSS link -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Font Awesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+      <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+
+        <div class="container">
+
+            <!-- Logo Left Side -->
+            <!-- <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="material/logo LF.jpg" alt="LifeFit Logo" class="logo">
+                <span class="brand-name ms-2">LifeFit</span>
+            </a> -->
+            <a class="navbar-brand brand-name" href="#home">
+                <i class="fa-solid fa-heart-pulse pulse-icon text-info me-2"></i>LifeFit<span
+                    class="badge bg-info text-dark fs-6 ms-2">PRO</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a href="#home" class="nav-link"><i class="fa-solid fa-house me-1"></i>Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link"><i class="fa-solid fa-chart-line me-1"></i>About</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="#fitness" class="nav-link"><i class="fa-solid fa-dumbbell me-1"></i>Programs</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="bmi.html"><i class="fa-solid fa-calculator me-1"></i>BMI Calculator</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="tainer.html" class="nav-link"><i class="fa-solid fa-person-running me-1"></i>Planner</a>
+                    </li>
+
+                    <!-- <li class="nav-item">
+                        <a href="#diet" class="nav-link">Diet Planner</a>
+                    </li> -->
+
+                    <li class="nav-item">
+                        <a href="#contact" class="nav-link"><i class="fa-solid fa-paper-plane me-1"></i>Contact</a>
+                    </li>
+
+                    <!-- <li class="nav-item">
+                        <a href="#feedback" class="nav-link">Feedback</a>
+                    </li> -->
+                    <li class="nav-item">
+                        <a href="email.html" class="nav-link"><i class="fa-solid fa-envelope me-1"></i>Email</a>
+                    </li>
+
+                </ul>
+
+                <!-- Login Right Side -->
+                <a href="login.html" class="btn btn-info ms-3">
+                    Login
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+  
+
+    <!-- Hero Carousel Section -->
+    <section id="home" class="hero">
+        <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000"
+            data-bs-pause="false">
+
+            <!-- Carousel Indicators -->
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
+
+            <div class="carousel-inner">
+                <!-- Slide 1 -->
+                <div class="carousel-item active min-vh-100 d-flex align-items-center justify-content-center">
+                    <div class="container text-center px-3 py-5 my-auto">
+                        <h1 class="display-4 display-md-3 fw-bold text-info text-uppercase">Transform Your Body</h1>
+                        <p class="fs-5 fs-md-3 my-3 text-light">Train Hard • Stay Strong • Live Fit</p>
+                        <a href="#fitness" class="btn btn-info btn-lg px-4 py-2 mt-3">Start Your Journey</a>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="carousel-item min-vh-100 d-flex align-items-center justify-content-center">
+                    <div class="container text-center px-3 py-5 my-auto">
+                        <h1 class="display-4 display-md-3 fw-bold text-info text-uppercase">Push Your Limits</h1>
+                        <p class="fs-5 fs-md-3 my-3 text-light">Expert Trainers • Modern Equipment</p>
+                        <a href="#fitness" class="btn btn-info btn-lg px-4 py-2 mt-3">Explore Programs</a>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="carousel-item min-vh-100 d-flex align-items-center justify-content-center">
+                    <div class="container text-center px-3 py-5 my-auto">
+                        <h1 class="display-4 display-md-3 fw-bold text-info text-uppercase">Achieve Your Goals</h1>
+                        <p class="fs-5 fs-md-3 my-3 text-light">Track Progress • Eat Healthy</p>
+                        <a href="#bmi" class="btn btn-info btn-lg px-4 py-2 mt-3">Calculate BMI</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carousel Controls -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- About -->
+
+    <!-- About Section
+
+    <section id="about" class="container py-5">
+
+        <div class="about-box">
+
+            <h2 class="section-title">
+                About LifeFit
+            </h2>
+
+
+            <div class="row align-items-center">
+
+
+                <div class="col-md-6">
+
+                    <img src="material/about-gym.jpg" class="img-fluid about-img">
+
+                </div>
+
+
+                <div class="col-md-6">
+
+
+                    <h3>
+                        Your Fitness Journey Starts Here
+                    </h3>
+
+
+                    <p>
+
+                        LifeFit is a modern fitness platform designed to help you
+                        build strength, improve health and achieve your dream body.
+
+                    </p>
+
+
+                    <p>
+
+                        Our expert trainers provide personalized workouts,
+                        nutrition guidance and motivation to make your fitness
+                        journey successful.
+
+                    </p>
+
+
+                    <div class="about-points">
+
+                        <p>✔ Professional Trainers</p>
+
+                        <p>✔ Modern Equipment</p>
+
+                        <p>✔ Personalized Workout Plans</p>
+
+                        <p>✔ Healthy Lifestyle Guidance</p>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section> -->
+    <!-- Counter Section -->
+
+    <section class="container py-5">
+
+        <div class="row text-center counter-box">
+
+
+            <div class="col-md-3">
+
+                <h1 class="counter" data-target="500">0</h1>
+                <p>Happy Members</p>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <h1 class="counter" data-target="50">0</h1>
+                <p>Expert Trainers</p>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <h1 class="counter" data-target="100">0</h1>
+                <p>Workout Plans</p>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <h1 class="counter" data-target="10">0</h1>
+                <p>Years Experience</p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+    <!-- Fitness Cards -->
+
+    <section id="fitness" class="container py-5">
+
+        <h2 class="section-title">
+            Fitness Programs
+        </h2>
+
+        <div class="row g-4">
+
+            <!-- Card 1 -->
+
+            <div class="col-md-3">
+
+                <div class="card fit-card">
+
+                    <img src="material/fitness img1.jpg" class="card-img-top">
+
+                    <div class="card-body">
+
+                        <h5>Strength Training</h5>
+
+                        <p>
+                            Build muscle and increase power.
+                        </p>
+
+                        <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#strengthModal">
+
+                            Learn More
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Card 2 -->
+
+            <div class="col-md-3">
+
+                <div class="card fit-card">
+
+                    <img src="material/fintess img2.jpg" class="card-img-top">
+
+                    <div class="card-body">
+
+                        <h5>Cardio Fitness</h5>
+
+                        <p>
+                            Burn fat and improve endurance.
+                        </p>
+
+                        <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#cardioModal">
+
+                            Learn More
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Card 3 -->
+
+            <div class="col-md-3">
+
+                <div class="card fit-card">
+
+                    <img src="material/fitness img 3.jpg" class="card-img-top">
+
+                    <div class="card-body">
+
+                        <h5>Yoga Training</h5>
+
+                        <p>
+                            Flexibility and mental wellness.
+                        </p>
+
+                        <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#yogaModal">
+
+                            Learn More
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Card 4 -->
+
+            <div class="col-md-3">
+
+                <div class="card fit-card">
+
+                    <img src="material/fitness img 4.jpg" class="card-img-top">
+
+                    <div class="card-body">
+
+                        <h5>Nutrition Guide</h5>
+
+                        <p>
+                            Healthy eating for fitness goals.
+                        </p>
+
+                        <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#nutritionModal">
+
+                            Learn More
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        <section id="fitness" class="container py-5">
+
+            <h2 class="section-title">
+                Fitness Programs
+            </h2>
+
+            <div class="row g-4">
+
+                <!-- HIIT Training -->
+                <div class="col-md-3">
+                    <div class="card fit-card">
+
+                        <img src="material/fitness img6.jpg" class="card-img-top">
+
+                        <div class="card-body">
+                            <h5>HIIT Training</h5>
+
+                            <p>
+                                High intensity workouts for rapid fat loss.
+                            </p>
+
+                            <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#hiitModal">
+
+                                View Details
+
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Personal Trainer -->
+                <div class="col-md-3">
+                    <div class="card fit-card">
+
+                        <img src="material/fitness img 5.jpg" class="card-img-top">
+
+                        <div class="card-body">
+
+                            <h5>Personal Trainer</h5>
+
+                            <p>
+                                One-on-one coaching with expert trainers.
+                            </p>
+
+                            <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#personalModal">
+
+                                View Details
+
+                            </button>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- CrossFit -->
+                <div class="col-md-3">
+                    <div class="card fit-card">
+
+                        <img src="material/gitness img7.jpg" class="card-img-top">
+
+                        <div class="card-body">
+
+                            <h5>CrossFit</h5>
+
+                            <p>
+                                Strength and conditioning program.
+                            </p>
+
+                            <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#crossfitModal">
+
+                                View Details
+
+                            </button>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Fitness Assessment -->
+                <div class="col-md-3">
+                    <div class="card fit-card">
+
+                        <img src="material/fitness img8.jpg" class="card-img-top">
+
+                        <div class="card-body">
+
+                            <h5>Fitness Assessment</h5>
+
+                            <p>
+                                Track progress and analyze your health.
+                            </p>
+
+                            <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#assessmentModal">
+
+                                View Details
+
+                            </button>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    
+        <!-- Health Monitoring Cards -->
+
+        <section class="container py-5">
+
+            <h2 class="section-title">
+                Health Monitoring
+            </h2>
+
+
+            <div class="row g-4">
+
+
+                <!-- BP Card -->
+
+                <div class="col-md-6">
+
+                    <div class="card fit-card">
+
+                        <img src="material/bp.jpg" class="card-img-top">
+
+                        <div class="card-body">
+
+                            <h5>Blood Pressure Check</h5>
+
+                            <p>
+                                Monitor your blood pressure and maintain a healthy heart.
+                            </p>
+
+
+                            <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#bpModal">
+
+                                View Details
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Heart Rate Card -->
+
+                <div class="col-md-6">
+
+                    <div class="card fit-card">
+
+                        <img src="material/hear rate pic.jpg" class="card-img-top">
+
+                        <div class="card-body">
+
+                            <h5>Heart Rate Monitor</h5>
+
+                            <p>
+                                Track your heart rate during workouts.
+                            </p>
+
+
+                            <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#heartModal">
+
+                                View Details
+
+                            </button>
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+        <section id="diet" class="container py-5">
+
+            <h2 class="text-center text-info mb-5">🥗 Diet Planner & Nutrition Guide</h2>
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <div class="card bg-dark text-white border-info mb-4">
+
+                        <div class="card-body">
+
+                            <h4 class="text-info">Daily Healthy Diet</h4>
+
+                            <ul>
+                                <li> Breakfast: Eggs, Oatmeal & Milk</li>
+                                <li> Morning Snack: Apple or Banana</li>
+                                <li> Lunch: Grilled Chicken, Rice & Salad</li>
+                                <li> Evening Snack: Nuts & Green Tea</li>
+                                <li> Dinner: Fish, Vegetables & Soup</li>
+                                <li> Drink at least 2–3 liters of water daily.</li>
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="card bg-dark text-white border-info mb-4">
+
+                        <div class="card-body">
+
+                            <h4 class="text-info">Fitness Tips</h4>
+
+                            <ul>
+                                <li> Exercise for 30–45 minutes daily.</li>
+                                <li> Sleep 7–8 hours every night.</li>
+                                <li> Avoid sugary drinks.</li>
+                                <li> Eat more fruits and vegetables.</li>
+                                <li> Include protein in every meal.</li>
+                                <li> Walk at least 8,000–10,000 steps daily.</li>
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Workout Planner -->
+
+        <section id="planner" class="container py-5">
+
+            <h2 class="section-title">
+                Weekly Workout Planner
+            </h2>
+
+            <table class="table table-dark table-bordered text-center">
+
+                <tr>
+
+                    <th>Day</th>
+                    <th>Workout</th>
+
+                </tr>
+
+                <tr>
+
+                    <td>Monday</td>
+                    <td>Chest + Triceps + Running</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>Tuesday</td>
+                    <td>Back + Biceps + Running</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>Wednesday</td>
+                    <td>Cardio + Abs + Running</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>Thursday</td>
+                    <td>Shoulders + Running</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>Friday</td>
+                    <td>Leg Day + Running</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>Saturday</td>
+                    <td>HIIT Workout + Running</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>Sunday</td>
+                    <td>Recovery & Stretching + Running</td>
+
+                </tr>
+
+            </table>
+
+        </section>
+        <!-- About Section -->
+
+        <section id="about" class="container py-5">
+
+            <div class="about-box">
+
+                <div class="row align-items-center">
+
+                    <div class="col-md-5">
+
+                        <img src="material/about gym.jpg" class="img-fluid about-img" alt="LifeFit Gym">
+
+                    </div>
+
+                    <div class="col-md-7">
+
+                        <h2 class="text-info mb-3">
+                            About LifeFit
+                        </h2>
+
+                        <p>
+                            LifeFit is a modern fitness platform designed to help you
+                            achieve your health and fitness goals through expert guidance,
+                            personalized workout plans, and healthy lifestyle support.
+                        </p>
+
+                        <div class="row mt-4">
+
+                            <div class="col-6">
+                                <p>✔ Expert Trainers</p>
+                                <p>✔ Modern Equipment</p>
+                            </div>
+
+                            <div class="col-6">
+                                <p>✔ Diet Guidance</p>
+                                <p>✔ Fitness Tracking</p>
+                            </div>
+
+                        </div>
+
+                        <a href="#fitness" class="btn btn-info mt-3">
+                            Explore Programs
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Strength Modal -->
+
+        <div class="modal fade" id="strengthModal">
+
+            <div class="modal-dialog modal-lg">
+
+                <div class="modal-content bg-dark text-white">
+
+                    <div class="modal-header">
+
+                        <h4>Strength Training</h4>
+
+                        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <img src="material/fitness img1.jpg" class="modal-img img-fluid rounded mb-3"
+                            alt="Strength Training">
+                        <p>
+                            Strength training develops muscle mass, improves posture,
+                            boosts metabolism and increases body strength.
+                        </p>
+
+                        <ul>
+                            <li>Bench Press</li>
+                            <li>Deadlift</li>
+                            <li>Squats</li>
+                            <li>Pull Ups</li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Cardio Modal -->
+
+        <div class="modal fade" id="cardioModal">
+
+            <div class="modal-dialog modal-lg">
+
+                <div class="modal-content bg-dark text-white">
+
+                    <div class="modal-header">
+
+                        <h4>Cardio Fitness</h4>
+
+                        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <img src="material/fintess img2.jpg" class="modal-img img-fluid rounded mb-3" alt="Cardio">
+                        <p>
+                            Cardio improves heart health and burns calories effectively.
+                        </p>
+
+                        <ul>
+                            <li>Treadmill</li>
+                            <li>Cycling</li>
+                            <li>Jump Rope</li>
+                            <li>Running</li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Yoga Modal -->
+
+        <div class="modal fade" id="yogaModal">
+
+            <div class="modal-dialog modal-lg">
+
+                <div class="modal-content bg-dark text-white">
+
+                    <div class="modal-header">
+
+                        <h4>Yoga Training</h4>
+
+                        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <img src="material/fitness img 3.jpg" class="modal-img img-fluid rounded mb-3" alt="Yoga">
+                        <p>
+                            Yoga improves flexibility, concentration and mental peace.
+                        </p>
+
+                        <ul>
+                            <li>Balance</li>
+                            <li>Breathing</li>
+                            <li>Stretching</li>
+                            <li>Stress Relief</li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Nutrition Modal -->
+
+        <div class="modal fade" id="nutritionModal">
+
+            <div class="modal-dialog modal-lg">
+
+                <div class="modal-content bg-dark text-white">
+
+                    <div class="modal-header">
+
+                        <h4>Nutrition Guide</h4>
+
+                        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <img src="material/fitness img 4.jpg" class="modal-img img-fluid rounded mb-3" alt="Nutrition">
+
+                        <p>
+                            Nutrition plays a major role in achieving fitness goals.
+                        </p>
+
+                        <ul>
+                            <li>High Protein Meals</li>
+                            <li>Healthy Carbs</li>
+                            <li>Good Fats</li>
+                            <li>Hydration</li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        <!-- Login Modal -->
+
+        <div class="modal fade" id="loginModal">
+
+            <div class="modal-dialog">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+
+                        <h4 class="text-info">LifeFit Login</h4>
+
+                        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <form>
+
+                            <input type="email" class="form-control mb-3" placeholder="Enter Email">
+
+                            <input type="password" class="form-control mb-3" placeholder="Enter Password">
+
+                            <button type="submit" class="btn btn-info w-100">
+
+                                Login
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        <div class="modal fade" id="hiitModal">
+
+            <div class="modal-dialog modal-lg">
+
+                <div class="modal-content bg-dark text-white">
+
+                    <div class="modal-header">
+
+                        <h4>HIIT Training</h4>
+
+                        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <img src="material/fitness img6.jpg" class="modal-img img-fluid rounded mb-3"
+                            alt="HIIT Training">
+                        <p>
+                            HIIT combines short bursts of intense exercise
+                            with rest periods to maximize fat burning.
+                        </p>
+                        <ul>
+                            <li>Personal workout plans</li>
+                            <li>Expert fitness guidance</li>
+                            <li>Goal based training</li>
+                            <li>Progress tracking</li>
+                            <li>Motivation support</li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        <div class="modal fade" id="personalModal">
+
+            <div class="modal-dialog modal-lg">
+
+                <div class="modal-content bg-dark text-white">
+
+                    <div class="modal-header">
+
+                        <h4>Personal Trainer</h4>
+
+                        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <img src="material/gitness img7.jpg" class="modal-img img-fluid rounded mb-3" alt="CrossFit">
+                        <p>
+                            Get customized workout plans and personal guidance
+                            from certified trainers.
+                        </p>
+                        <ul>
+                            <li>Personal workout plans</li>
+                            <li>Expert fitness guidance</li>
+                            <li>Goal based training</li>
+                            <li>Progress tracking</li>
+                            <li>Motivation support</li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        <div class="modal fade" id="crossfitModal">
+
+            <div class="modal-dialog modal-lg">
+
+                <div class="modal-content bg-dark text-white">
+
+                    <div class="modal-header">
+
+                        <h4>CrossFit</h4>
+
+                        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <img src="material/fitness img8.jpg" class="modal-img img-fluid rounded mb-3" alt="CrossFit">
+                        <p>
+                            CrossFit develops strength, speed, endurance,
+                            and overall fitness.
+                        </p>
+                        <ul>
+                            <li>Personal workout plans</li>
+                            <li>Expert fitness guidance</li>
+                            <li>Goal based training</li>
+                            <li>Progress tracking</li>
+                            <li>Motivation support</li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        <div class="modal fade" id="assessmentModal">
+
+            <div class="modal-dialog modal-lg">
+
+                <div class="modal-content bg-dark text-white">
+
+                    <div class="modal-header">
+
+                        <h4>Fitness Assessment</h4>
+
+                        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <img src="material/fitness img6.jpg" class="modal-img img-fluid rounded mb-3" alt="CrossFit">
+                        <p>
+                            Measure BMI, body fat percentage,
+                            and fitness progress regularly.
+                        </p>
+                        <ul>
+                            <li>Personal workout plans</li>
+                            <li>Expert fitness guidance</li>
+                            <li>Goal based training</li>
+                            <li>Progress tracking</li>
+                            <li>Motivation support</li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        <!-- Heart Rate Modal -->
+
+        <div class="modal fade" id="heartModal" tabindex="-1">
+
+            <div class="modal-dialog">
+
+                <div class="modal-content bg-dark text-white">
+
+                    <div class="modal-header">
+
+                        <h4 class="modal-title">
+                            Heart Rate Checker
+                        </h4>
+
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal">
+                        </button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <img src="material/heart rate img1.jpg" class="img-fluid rounded mb-3">
+
+                        <input type="number" id="heartRate" class="form-control mb-3"
+                            placeholder="Enter Heart Rate (BPM)">
+
+                        <button class="btn btn-info w-100" onclick="checkHeartRate()">
+
+                            Check Heart Rate
+
+                        </button>
+
+                        <h4 id="heartResult" class="mt-3 text-center text-info">
+                        </h4>
+
+                        <hr>
+
+                        <ul>
+                            <li>Monitor your heart health</li>
+                            <li>Track workout intensity</li>
+                            <li>Improve cardiovascular fitness</li>
+                            <li>Boost endurance and stamina</li>
+                            <li>Maintain a healthy lifestyle</li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        <!-- Blood Pressure Modal -->
+
+        <div class="modal fade" id="bpModal" tabindex="-1">
+
+            <div class="modal-dialog">
+
+                <div class="modal-content bg-dark text-white">
+
+                    <div class="modal-header">
+
+                        <h4 class="modal-title">
+                            Blood Pressure Checker
+                        </h4>
+
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal">
+                        </button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <img src="material/bp img1.jpg" class="img-fluid rounded mb-3">
+
+                        <input type="number" id="systolic" class="form-control mb-3" placeholder="Upper BP (e.g. 120)">
+
+                        <input type="number" id="diastolic" class="form-control mb-3" placeholder="Lower BP (e.g. 80)">
+
+                        <button class="btn btn-info w-100" onclick="checkBP()">
+
+                            Check Blood Pressure
+
+                        </button>
+
+                        <h4 id="bpResult" class="mt-3 text-center text-info">
+                        </h4>
+
+                        <hr>
+
+                        <ul>
+                            <li>Track blood pressure regularly</li>
+                            <li>Maintain a healthy lifestyle</li>
+                            <li>Reduce stress levels</li>
+                            <li>Improve heart health</li>
+                            <li>Follow a proper fitness routine</li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        <div class="modal fade" id="emailExistsModal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title">Registration Failed</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        This email address is already registered. Please log in or use a different email address.
+                    </div>
+
+                    <div class="modal-footer">
+                        <button class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <section id="contact">
+            <div class="container">
+                <div class="contact-box">
+
+                    <h2>📞 Contact Us</h2>
+                    <p>Have questions? We'd love to hear from you.</p>
+
+                    <input type="text" class="form-control" placeholder="Your Name">
+
+                    <input type="email" class="form-control" placeholder="Your Email">
+
+                    <input type="text" class="form-control" placeholder="Subject">
+
+                    <textarea class="form-control" rows="5" placeholder="Write your message..."></textarea>
+
+                    <button class="contact-btn">Send Message</button>
+
+                </div>
+            </div>
+        </section>
+        <!-- <div id="thankYouModal" class="modal-overlay">
+    <div class="modal-content">
+        <h3>🎉 Thank You!</h3>
+        <p>Your message has been successfully submitted.</p>
+        <button id="closeBtn" class="close-btn">Close</button>
+    </div>
+</div> -->
+
+        <div id="thankYouModal" class="modal-overlay">
+            <div class="modal-content">
+                <h3>🎉 Thank You!</h3>
+                <p id="modalText">Your action was successful.</p>
+                <button id="closeBtn" class="close-btn">Close</button>
+            </div>
+        </div>
+
+        <section id="feedback">
+
+            <div class="feedback-box">
+
+                <h2>💬 Feedback</h2>
+
+                <p>We'd love to hear your thoughts and suggestions.</p>
+
+                <input type="text" class="form-control" placeholder="Your Name">
+
+                <input type="email" class="form-control" placeholder="Your Email">
+
+                <textarea rows="5" class="form-control" placeholder="Write your feedback..."></textarea>
+
+                <button class="feedback-btn">
+                    Submit Feedback
+                </button>
+
+            </div>
+
+        </section>
+        <!-- Naya Custom Pop-up Modal
+        <div id="thankYouModal" class="modal-overlay">
+            <div class="modal-content">
+                <h3>🎉 Thank You!</h3>
+                <p>Your feedback has been successfully submitted.</p>
+                <button id="closeBtn" class="close-btn">Close</button>
+            </div>
+        </div> -->
+
+
+
+        <footer class="footer">
+
+            <div class="container">
+
+                <div class="row">
+
+                    <!-- Logo -->
+
+                    <div class="col-lg-4 col-md-6 mb-4">
+
+                        <h4 class="footer-logo">
+
+                            <!-- <img src="material/logo LF.jpg" class="footer-img"> -->
+
+                           <i class="fa-solid fa-heart-pulse me-2" >LifeFit</i>
+
+                        </h4>
+
+                        <p>
+
+                            LifeFit helps you achieve a healthy lifestyle through
+                            fitness programs, BMI calculator, diet planner and
+                            professional health guidance.
+
+                        </p>
+
+                    </div>
+
+                    <!-- Quick Links -->
+
+                    <div class="col-lg-2 col-md-6 mb-4">
+
+                        <h4>Quick Links</h4>
+
+                        <ul class="footer-links">
+
+                            <li><a href="#home"><i class="fa-solid fa-house me-2"></i>Home</a></li>
+
+                            <li><a href="#about"><i class="fa-solid fa-chart-line me-2"></i>About</a></li>
+
+                            <li><a href="#fitness"><i class="fa-solid fa-dumbbell me-2"></i>Programs</a></li>
+
+                            <li><a href="#diet"><i class="fa-solid fa-person-running me-2"></i>Diet</a></li>
+
+                            <li><a href="#contact"><i class="fa-solid fa-paper-plane me-2"></i>Contact</a></li>
+
+                        </ul>
+
+                    </div>
+
+                    <!-- Contact -->
+
+                    <div class="col-lg-3 col-md-6 mb-4">
+
+                        <h4>Contact</h4>
+
+                        <p><i class="fa-solid fa-location-dot"></i> Karachi, Pakistan</p>
+
+                        <p><i class="fa-solid fa-phone"></i> +92 300 1234567</p>
+
+                        <p><i class="fa-solid fa-envelope"></i> lifefit@gmail.com</p>
+
+                    </div>
+
+                    <!-- Social -->
+
+                    <div class="col-lg-3 col-md-6 mb-4">
+
+                        <h4>Follow Us</h4>
+
+                        <div class="social-icons">
+
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <div class="text-center">
+
+                    <p>
+
+                        © 2026 LifeFit | Designed by Sawera Hashmi
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </footer>
+
+
+        <script src="script.js"></script>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

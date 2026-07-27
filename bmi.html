@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeFit PRO - BMI Calculator & Report</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Chart.js for BMI Graph -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- jsPDF for Report Download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <style>
+        /* --- GLOBAL THEME & VARIABLES --- */
+        :root {
+            --bg-dark: #080c14;
+            --bg-glass: rgba(15, 23, 42, 0.85);
+            --neon-cyan: #00f2fe;
+            --border-cyan: rgba(0, 242, 254, 0.3);
+            --text-muted: #a0aec0;
+            --neon-glow: rgba(0, 242, 254, 0.35);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding-top: 90px;
+        }
+
+        /* --- NAVBAR STYLES --- */
+        .custom-navbar {
+            background: rgba(8, 12, 20, 0.85) !important;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(0, 242, 254, 0.25);
+            box-shadow: 0 4px 20px rgba(0, 242, 254, 0.15);
+            padding: 12px 0;
+        }
+
+        .custom-navbar .brand-name {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--neon-cyan) !important;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+        }
+
+        .custom-navbar .pulse-icon {
+            color: var(--neon-cyan);
+            filter: drop-shadow(0 0 8px var(--neon-cyan));
+        }
+
+        .custom-navbar .badge-pro {
+            background-color: var(--neon-cyan) !important;
+            color: #080c14 !important;
+            font-weight: 800;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.6);
+        }
+
+        .custom-navbar .nav-link {
+            color: var(--text-muted) !important;
+            font-weight: 500;
+            margin: 0 6px;
+            transition: all 0.3s ease;
+        }
+
+        .custom-navbar .nav-link:hover,
+        .custom-navbar .nav-link.active {
+            color: var(--neon-cyan) !important;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+        }
+
+        .btn-nav-login {
+            background: var(--neon-cyan) !important;
+            color: #080c14 !important;
+            font-weight: 700 !important;
+            border: none !important;
+            padding: 8px 22px !important;
+            border-radius: 50px !important;
+            box-shadow: 0 0 12px rgba(0, 242, 254, 0.5);
+            transition: all 0.3s ease-in-out !important;
+        }
+
+        .btn-nav-login:hover {
+            background-color: #003366 !important;
+            color: var(--neon-cyan) !important;
+            box-shadow: 0 0 25px var(--neon-cyan) !important;
+        }
+
+        /* --- BMI CALCULATOR SECTION --- */
+        .page-title {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            text-shadow: 0 0 15px var(--neon-glow);
+        }
+
+        .glass-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-cyan);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .form-label {
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-control, .form-select {
+            background: rgba(8, 12, 20, 0.85);
+            border: 1px solid var(--border-cyan);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        /* --- PLACEHOLDER COLOR FIX --- */
+        .form-control::placeholder {
+            color: #a0aec0 !important;
+            opacity: 1 !important;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background: rgba(8, 12, 20, 0.95);
+            border-color: var(--neon-cyan);
+            color: #ffffff;
+            box-shadow: 0 0 12px var(--neon-glow);
+        }
+
+        .btn-neon {
+            background: var(--neon-cyan);
+            color: #080c14;
+            font-weight: 700;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px var(--neon-glow);
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-neon:hover {
+            background: #003366;
+            color: var(--neon-cyan);
+            box-shadow: 0 0 25px var(--neon-cyan);
+        }
+
+        .result-box {
+            display: none;
+            background: rgba(8, 12, 20, 0.8);
+            border: 1px solid var(--neon-cyan);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .bmi-score {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 15px var(--neon-glow);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 260px;
+            margin-top: 15px;
+        }
+
+        /* --- DOWNLOAD BUTTON TEXT FIX --- */
+        .btn-pdf-download {
+            background: transparent;
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan) !important;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-pdf-download:hover, 
+        .btn-pdf-download:focus, 
+        .btn-pdf-download:active {
+            background: var(--neon-cyan) !important;
+            color: #080c14 !important;
+            box-shadow: 0 0 15px var(--neon-cyan);
+            border-color: var(--neon-cyan) !important;
+        }
+
+        /* --- FOOTER STYLES --- */
+        .footer {
+            background: rgba(8, 12, 20, 0.95);
+            border-top: 1px solid var(--border-cyan);
+            padding: 50px 0 20px;
+            color: var(--text-muted);
+            margin-top: 60px;
+        }
+
+        .footer h4 {
+            color: #ffffff;
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            color: var(--neon-cyan) !important;
+            font-weight: 800;
+        }
+
+        .footer-img {
+            max-height: 40px;
+            border-radius: 8px;
+            margin-right: 12px;
+            border: 1px solid var(--border-cyan);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--neon-cyan);
+            padding-left: 6px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--border-cyan);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--neon-cyan);
+            text-decoration: none;
+            margin-right: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: var(--neon-cyan);
+            color: #080c14;
+            box-shadow: 0 0 15px var(--neon-cyan);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar">
+        <div class="container">
+            <a class="navbar-brand brand-name d-flex align-items-center" href="index.html">
+                <i class="fa-solid fa-heart-pulse pulse-icon me-2"></i>LifeFit
+                <span class="badge badge-pro fs-6 ms-2">PRO</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a href="index.html#home" class="nav-link"><i class="fa-solid fa-house me-1"></i>Home</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link"><i class="fa-solid fa-chart-line me-1"></i>About</a></li>
+                    <li class="nav-item"><a href="index.html" class="nav-link"><i class="fa-solid fa-dumbbell me-1"></i>Programs</a></li>
+                    <li class="nav-item"><a href="bmi.html" class="nav-link active"><i class="fa-solid fa-calculator me-1"></i>BMI Calculator</a></li>
+                    <li class="nav-item"><a href="tainer.html" class="nav-link"><i class="fa-solid fa-person-running me-1"></i>Planner</a></li>
+                    <li class="nav-item"><a href="index.html" class="nav-link"><i class="fa-solid fa-paper-plane me-1"></i>Contact</a></li>
+                </ul>
+
+                <a href="login.html" class="btn btn-nav-login ms-lg-3 mt-3 mt-lg-0">
+                    <i class="fa-solid fa-right-to-bracket me-1"></i> Login
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. BMI Calculator Section -->
+    <div class="container my-5">
+        <div class="text-center mb-4">
+            <h1 class="page-title"><i class="fa-solid fa-calculator me-2"></i>BMI Calculator</h1>
+            <p style="color: var(--text-muted);">Calculate your Body Mass Index, view your visual scale graph, and download a official PDF summary.</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Form Input Card -->
+            <div class="col-lg-5">
+                <div class="glass-card">
+                    <h4 class="mb-4" style="color: var(--neon-cyan);"><i class="fa-solid fa-user-gear me-2"></i>Enter Details</h4>
+                    <form id="bmiForm">
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" id="userName" class="form-control" placeholder="e.g. John Doe" required>
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label class="form-label">Age</label>
+                                <input type="number" id="userAge" class="form-control" placeholder="Years" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">Gender</label>
+                                <select id="userGender" class="form-select">
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Height (cm)</label>
+                            <input type="number" id="userHeight" class="form-control" placeholder="e.g. 175" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">Weight (kg)</label>
+                            <input type="number" id="userWeight" class="form-control" placeholder="e.g. 70" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-neon">
+                            <i class="fa-solid fa-bolt me-2"></i>Calculate BMI
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Graph and Results Card -->
+            <div class="col-lg-7">
+                <div class="glass-card h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <h4 style="color: var(--neon-cyan);"><i class="fa-solid fa-chart-column me-2"></i>BMI Category Scale</h4>
+                        <div class="chart-container">
+                            <canvas id="bmiChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Calculated Result Display Box -->
+                    <div id="resultBox" class="result-box">
+                        <div class="row align-items-center">
+                            <div class="col-md-6 border-end border-secondary">
+                                <div style="color: var(--text-muted); font-size: 0.9rem;">Your Calculated BMI</div>
+                                <div id="bmiValue" class="bmi-score">0.0</div>
+                                <div id="bmiStatus" class="badge bg-info fs-6">Status</div>
+                            </div>
+                            <div class="col-md-6 mt-3 mt-md-0">
+                                <p id="bmiAdvice" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">
+                                    Fill out the form to generate health recommendations.
+                                </p>
+                                <button id="downloadPdfBtn" class="btn btn-pdf-download btn-sm rounded-pill w-100">
+                                    <i class="fa-solid fa-file-pdf me-2"></i>Download PDF Report
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h4 class="footer-logo">
+                        <i class="fa-solid fa-heart-pulse me-2"></i>LifeFit
+                    </h4>
+                    <p>
+                        LifeFit helps you achieve a healthy lifestyle through fitness programs, BMI calculator, diet planner and professional health guidance.
+                    </p>
+                </div>
+
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html#home"><i class="fa-solid fa-house me-2"></i>Home</a></li>
+                        <li><a href="about.html"><i class="fa-solid fa-chart-line me-2"></i>About</a></li>
+                        <li><a href="index.html#fitness"><i class="fa-solid fa-dumbbell me-2"></i>Programs</a></li>
+                        <li><a href="bmi.html"><i class="fa-solid fa-calculator me-2"></i>BMI Calculator</a></li>
+                        <li><a href="index.html#contact"><i class="fa-solid fa-paper-plane me-2"></i>Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4>Contact</h4>
+                    <p><i class="fa-solid fa-location-dot me-2"></i> Karachi, Pakistan</p>
+                    <p><i class="fa-solid fa-phone me-2"></i> +92 300 1234567</p>
+                    <p><i class="fa-solid fa-envelope me-2"></i> lifefit@gmail.com</p>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <hr style="border-color: rgba(0, 242, 254, 0.2); margin: 30px 0 20px;">
+
+            <div class="text-center">
+                <p class="mb-0">© 2026 LifeFit | Designed by Sawera Hashmi</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom Logic Script -->
+    <script>
+        let bmiChart;
+
+        // Chart Initialization
+        window.onload = function() {
+            const ctx = document.getElementById('bmiChart').getContext('2d');
+            bmiChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Underweight (<18.5)', 'Normal (18.5-24.9)', 'Overweight (25-29.9)', 'Obese (30+)'],
+                    datasets: [{
+                        label: 'BMI Scale',
+                        data: [18.5, 24.9, 29.9, 35],
+                        backgroundColor: [
+                            'rgba(255, 193, 7, 0.4)',
+                            'rgba(40, 167, 69, 0.4)',
+                            'rgba(255, 122, 0, 0.4)',
+                            'rgba(220, 53, 69, 0.4)'
+                        ],
+                        borderColor: ['#ffc107', '#28a745', '#ff7a00', '#dc3545'],
+                        borderWidth: 1.5,
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { color: '#a0aec0' },
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                        },
+                        x: {
+                            ticks: { color: '#ffffff', font: { size: 10 } },
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        };
+
+        // Calculation & Report Handlers
+        document.getElementById('bmiForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('userName').value;
+            const age = document.getElementById('userAge').value;
+            const gender = document.getElementById('userGender').value;
+            const height = parseFloat(document.getElementById('userHeight').value) / 100;
+            const weight = parseFloat(document.getElementById('userWeight').value);
+
+            const bmi = (weight / (height * height)).toFixed(1);
+
+            let status = '';
+            let color = '';
+            let advice = '';
+
+            if (bmi < 18.5) {
+                status = 'Underweight';
+                color = '#ffc107';
+                advice = 'Focus on a nutrient-dense diet with complex carbs and healthy fats to gain healthy weight.';
+            } else if (bmi >= 18.5 && bmi <= 24.9) {
+                status = 'Normal Weight';
+                color = '#28a745';
+                advice = 'Great job! Maintain your current balanced diet and regular cardio workouts.';
+            } else if (bmi >= 25 && bmi <= 29.9) {
+                status = 'Overweight';
+                color = '#ff7a00';
+                advice = 'Incorporate daily resistance training and moderate caloric deficit for sustainable loss.';
+            } else {
+                status = 'Obese';
+                color = '#dc3545';
+                advice = 'Consult a personal health expert for a structured workout plan and low-GI nutrition program.';
+            }
+
+            // Update UI Result
+            document.getElementById('resultBox').style.display = 'block';
+            document.getElementById('bmiValue').innerText = bmi;
+            document.getElementById('bmiStatus').innerText = status;
+            document.getElementById('bmiStatus').style.backgroundColor = color;
+            document.getElementById('bmiAdvice').innerText = advice;
+
+            // Highlight bar chart
+            bmiChart.data.datasets[0].backgroundColor = [
+                bmi < 18.5 ? '#ffc107' : 'rgba(255, 193, 7, 0.2)',
+                (bmi >= 18.5 && bmi <= 24.9) ? '#28a745' : 'rgba(40, 167, 69, 0.2)',
+                (bmi >= 25 && bmi <= 29.9) ? '#ff7a00' : 'rgba(255, 122, 0, 0.2)',
+                bmi >= 30 ? '#dc3545' : 'rgba(220, 53, 69, 0.2)'
+            ];
+            bmiChart.update();
+
+            // Setup PDF Download Event
+            document.getElementById('downloadPdfBtn').onclick = function() {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+
+                doc.setFillColor(8, 12, 20);
+                doc.rect(0, 0, 210, 297, 'F');
+
+                doc.setTextColor(0, 242, 254);
+                doc.setFontSize(22);
+                doc.text("LifeFit PRO - BMI Health Summary", 20, 25);
+
+                doc.setTextColor(255, 255, 255);
+                doc.setFontSize(12);
+                doc.text(`Client Name: ${name}`, 20, 45);
+                doc.text(`Age: ${age} | Gender: ${gender}`, 20, 55);
+                doc.text(`Height: ${height * 100} cm | Weight: ${weight} kg`, 20, 65);
+
+                doc.setDrawColor(0, 242, 254);
+                doc.line(20, 75, 190, 75);
+
+                doc.setTextColor(0, 242, 254);
+                doc.setFontSize(16);
+                doc.text(`Calculated BMI: ${bmi}`, 20, 90);
+
+                doc.setTextColor(255, 255, 255);
+                doc.text(`Status: ${status}`, 20, 102);
+
+                doc.setFontSize(10);
+                doc.setTextColor(160, 174, 192);
+                doc.text(`Recommendation: ${advice}`, 20, 115, { maxWidth: 170 });
+
+                doc.text("Generated via LifeFit PRO Ecosystem", 20, 150);
+
+                doc.save(`${name}_LifeFit_BMI_Report.pdf`);
+            };
+        });
+    </script>
+</body>
+</html>

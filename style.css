@@ -1,0 +1,801 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Segoe UI',sans-serif;
+background:#050816;
+color:white;
+overflow-x:hidden;
+background-image: url(material/fit\ bg.jpg);
+}
+p{
+    color: aliceblue;
+}
+/* Navbar */
+
+.navbar{
+background:rgba(0,0,0,0.8);
+backdrop-filter:blur(15px);
+box-shadow:0 0 20px #00ffff33;
+}
+
+.navbar-brand{
+font-size:1.8rem;
+font-weight:bold;
+letter-spacing:1px;
+}
+
+.nav-link{
+color:white !important;
+margin-left:10px;
+transition:.3s;
+}
+
+.nav-link:hover{
+color:#00ffff !important;
+}
+
+@media (max-width: 768px){
+
+.hero h1{
+font-size:2.2rem;
+}
+
+.hero p{
+font-size:1rem;
+}
+
+.hero-content{
+padding:25px;
+}
+
+.section-title{
+font-size:2rem;
+}
+
+.fit-card img{
+height:180px;
+}
+
+.trainer-card img{
+height:250px;
+}
+
+footer{
+text-align:center;
+}
+
+
+.navbar-brand{
+font-size:1.4rem;
+}
+
+}
+/* Hero Section */
+
+.hero{
+height:100vh;
+background:
+linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.7)),
+url("images/gym-bg.jpg");
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.hero-content{
+padding:50px;
+border-radius:25px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(15px);
+
+box-shadow:
+0 0 20px #185e5e,
+0 0 40px #00ffff44;
+}
+
+.hero h1{
+font-size:4rem;
+font-weight:bold;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:1.2rem;
+margin-bottom:25px;
+}
+
+/* Section Title */
+
+.section-title{
+text-align:center;
+margin-bottom:40px;
+font-size:2.5rem;
+font-weight:bold;
+color:#00ffff;
+text-shadow:0 0 10px #00ffff;
+}
+
+/* Fitness Cards */
+
+.fit-card{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(15px);
+
+border:1px solid #00ffff55;
+
+border-radius:20px;
+
+overflow:hidden;
+
+transition:.4s;
+
+height:100%;
+
+box-shadow:
+0 0 10px #00ffff33;
+}
+
+.fit-card:hover{
+transform:translateY(-10px);
+
+box-shadow:
+0 0 25px #00ffff,
+0 0 50px #00ffff55;
+}
+
+.fit-card img{
+height:220px;
+object-fit:cover;
+}
+
+.fit-card .card-body{
+text-align:center;
+}
+
+.fit-card h5{
+text-shadow:0 0 10px;
+color: #00ffff;
+font-weight:bold;
+}
+
+/* Buttons */
+
+.btn-info{
+background: #050816;
+border:none;
+color:rgb(255, 255, 255);
+font-weight:bold;
+}
+
+.btn-info:hover{
+background:rgb(0, 0, 0);
+color:rgb(255, 255, 255);
+}
+
+
+
+/* Planner */
+
+.table{
+box-shadow:
+0 0 20px #00ffff33;
+}
+
+.table th{
+color:#00ffff;
+}
+
+/* Modals */
+
+.modal-content{
+background:#0a1120 !important;
+border:1px solid #00ffff;
+border-radius:25px;
+box-shadow:
+0 0 30px #00ffff55;
+}
+
+.modal-header{
+border-bottom:1px solid #00ffff44;
+}
+
+.modal-body img{
+border-radius:15px;
+}
+
+.modal-body ul li{
+margin-bottom:8px;
+}
+
+/* Gallery */
+
+.gallery-img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:20px;
+
+transition:.4s;
+
+box-shadow:
+0 0 15px #00ffff33;
+}
+
+.gallery-img:hover{
+transform:scale(1.05);
+
+box-shadow:
+0 0 25px #00ffff;
+}
+
+/* Trainers */
+
+.trainer-card{
+background:rgba(255,255,255,.05);
+
+padding:20px;
+
+border-radius:20px;
+
+text-align:center;
+
+backdrop-filter:blur(15px);
+
+box-shadow:
+0 0 15px #00ffff33;
+
+transition:.4s;
+}
+
+.trainer-card:hover{
+transform:translateY(-10px);
+
+box-shadow:
+0 0 25px #00ffff;
+}
+
+.trainer-card img{
+width:100%;
+height:350px;
+object-fit:cover;
+border-radius:15px;
+margin-bottom:15px;
+}
+
+.trainer-card h4{
+color:#00ffff;
+}
+
+/* Contact */
+
+form{
+background:rgba(255,255,255,.05);
+
+padding:30px;
+
+border-radius:20px;
+
+backdrop-filter:blur(15px);
+
+box-shadow:
+0 0 20px #00ffff33;
+}
+
+form input,
+form textarea{
+background:#111827;
+border:none;
+color:white;
+}
+
+form input:focus,
+form textarea:focus{
+background:#fcfdff;
+color:white;
+box-shadow:0 0 15px #00ffff;
+}
+
+/* Footer */
+
+footer{
+margin-top:70px;
+
+background:black;
+
+padding:40px;
+
+text-align:center;
+
+border-top:2px solid #00ffff;
+
+box-shadow:
+0 0 20px #00ffff33;
+}
+
+footer h4{
+color:#00ffff;
+margin-bottom:10px;
+}
+
+/* Scroll Bar */
+
+::-webkit-scrollbar{
+width:10px;
+}
+
+::-webkit-scrollbar-track{
+background:#050816;
+}
+
+::-webkit-scrollbar-thumb{
+background:#00ffff;
+border-radius:20px;
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:2.5rem;
+}
+
+.hero-content{
+padding:25px;
+}
+
+.section-title{
+font-size:2rem;
+}
+
+.fit-card img{
+height:200px;
+}
+
+}
+footer{
+margin-top:70px;
+background:#000;
+padding:50px 20px;
+border-top:2px solid #00ffff;
+text-align:center;
+}
+
+footer h4{
+margin-bottom:15px;
+}
+
+footer a{
+color:white;
+text-decoration:none;
+}
+
+footer a:hover{
+color:#00ffff;
+}
+
+footer hr{
+border-color:#00ffff;
+}
+<!-- Counter Section 
+
+<section class="container py-5">
+
+<div class="row text-center counter-box">
+
+
+<div class="col-md-3">
+
+<h1 class="counter" data-target="500">0</h1>
+<p>Happy Members</p>
+
+</div>
+
+
+<div class="col-md-3">
+
+<h1 class="counter" data-target="50">0</h1>
+<p>Expert Trainers</p>
+
+</div>
+
+
+<div class="col-md-3">
+
+<h1 class="counter" data-target="100">0</h1>
+<p>Workout Plans</p>
+
+</div>
+
+
+<div class="col-md-3">
+
+<h1 class="counter" data-target="10">0</h1>
+<p>Years Experience</p>
+
+</div>
+
+
+</div>
+
+</section>
+/* .about-box{
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0,255,255,0.3);
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 0 20px rgba(0,255,255,0.3);
+} */
+
+.about-img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,255,255,0.5);
+}
+
+.about-box h2{
+    font-weight:700;
+}
+
+.about-box p{
+    color:#eafcff;
+    line-height:1.7;
+}
+
+.about-box .btn{
+    font-weight:600;
+}
+/* Feedback Section */
+
+#feedback{
+    background:#0d1117;
+    padding:70px 20px;
+}
+
+.feedback-box{
+    max-width:650px;
+    margin:auto;
+    padding:35px;
+    background:rgba(255,255,255,0.05);
+    border:2px solid #00e5ff;
+    border-radius:20px;
+    box-shadow:0 0 20px #00e5ff;
+}
+
+.feedback-box h2{
+    color:#00e5ff;
+    text-align:center;
+    margin-bottom:25px;
+    text-shadow:0 0 10px #00e5ff;
+}
+
+.feedback-box p{
+    color:#ddd;
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.feedback-box .form-control{
+    background:transparent;
+    border:2px solid #00e5ff;
+    color:white;
+    border-radius:10px;
+    margin-bottom:18px;
+    padding:12px;
+}
+
+.feedback-box .form-control::placeholder{
+    color:#ccc;
+}
+
+.feedback-box .form-control:focus{
+    background:transparent;
+    color:white;
+    border-color:#00ffff;
+    box-shadow:0 0 12px #00e5ff;
+}
+
+.feedback-box textarea{
+    resize:none;
+}
+
+.feedback-btn{
+    width:100%;
+    padding:12px;
+    background:#00e5ff;
+    color:black;
+    border:none;
+    border-radius:10px;
+    font-weight:bold;
+    font-size:18px;
+    transition:.3s;
+}
+
+.feedback-btn:hover{
+    background:transparent;
+    color:#00e5ff;
+    border:2px solid #00e5ff;
+    box-shadow:0 0 15px #00e5ff;
+}
+.modal-img{
+    width:220px;
+    height:180px;
+    object-fit:cover;
+    display:block;
+    margin:15px auto;
+    border-radius:15px;
+    border:3px solid #00e5ff;
+    box-shadow:0 0 20px #00e5ff;
+    transition:0.3s;
+}
+
+.modal-img:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 30px #00ffff;
+}
+#diet{
+    padding:80px 0;
+}
+
+#diet .card{
+    background:#111827;
+    border:2px solid #00e5ff;
+    border-radius:20px;
+    box-shadow:0 0 15px #00e5ff;
+    transition:.3s;
+}
+
+#diet .card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 25px #00ffff;
+}
+
+#diet h2{
+    text-shadow:0 0 15px #00e5ff;
+}
+
+#diet ul li{
+    margin:12px 0;
+    font-size:16px;
+}
+.logo{
+    width: 100px;
+    height: 50px;
+    object-fit:contain;
+    border-radius:90%;
+}
+
+.brand-name{
+    color:#00e5ff;
+    font-size:28px;
+    font-weight:bold;
+    text-shadow:0 0 10px #00e5ff;
+}
+/* BMI Calculator */
+
+/* BMI Calculator */
+
+/* BMI Section */
+#bmi{
+    padding:80px 0;
+    background:#0b0f1a;
+}
+
+/* BMI Card */
+.bmi{
+    max-width:500px;
+    margin:auto;
+    padding:30px;
+    background:#111827;
+    border:2px solid #00d9ff;
+    border-radius:15px;
+    box-shadow:0 0 15px #00d9ff;
+}
+
+/* Heading */
+.bmi h2{
+    text-align:center;
+    color:#00d9ff;
+    margin-bottom:25px;
+    text-shadow:0 0 10px #00d9ff;
+}
+
+/* Labels */
+.bmi label{
+    color:#fff;
+    font-weight:600;
+    margin-bottom:5px;
+}
+
+/* Input Fields */
+.bmi .form-control{
+    background:#1e293b;
+    border:2px solid #00d9ff;
+    color:#fff;
+    border-radius:8px;
+    padding:10px;
+}
+
+.bmi .form-control::placeholder{
+    color:#ccc;
+}
+
+.bmi .form-control:focus{
+    border-color:#00ffff;
+    box-shadow:0 0 10px #00d9ff;
+    background:#1e293b;
+    color:#fff;
+}
+
+/* Button */
+.bmi-btn{
+    width:100%;
+    margin-top:20px;
+    padding:12px;
+    background:#00d9ff;
+    color:#000;
+    border:none;
+    border-radius:8px;
+    font-size:18px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.bmi-btn:hover{
+    background:#00b8d4;
+    box-shadow:0 0 15px #00d9ff;
+    color:#fff;
+}
+
+/* Result */
+#result{
+    margin-top:20px;
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+    color:#fff;
+}
+
+/* Responsive */
+@media(max-width:576px){
+
+    .bmi{
+        padding:20px;
+        margin:15px;
+    }
+
+    .bmi h2{
+        font-size:26px;
+    }
+}
+/* Contact Section */
+
+#contact{
+    background:#0b0f1a;
+    padding:80px 0;
+}
+
+.contact-box{
+    max-width:600px;
+    margin:auto;
+    padding:30px;
+    background:#111827;
+    border:2px solid #00d9ff;
+    border-radius:15px;
+    box-shadow:0 0 15px #00d9ff;
+}
+
+.contact-box h2{
+    text-align:center;
+    color:#00d9ff;
+    margin-bottom:10px;
+    text-shadow:0 0 10px #00d9ff;
+}
+
+.contact-box p{
+    text-align:center;
+    color:#ccc;
+    margin-bottom:25px;
+}
+
+.contact-box .form-control{
+    background:#1e293b;
+    color:#fff;
+    border:2px solid #00d9ff;
+    border-radius:8px;
+    margin-bottom:15px;
+    padding:12px;
+}
+
+.contact-box .form-control::placeholder{
+    color:#bbb;
+}
+
+.contact-box .form-control:focus{
+    background:#1e293b;
+    color:#fff;
+    border-color:#00ffff;
+    box-shadow:0 0 10px #00d9ff;
+}
+
+.contact-btn{
+    width:100%;
+    padding:12px;
+    background:#00d9ff;
+    color:#000;
+    border:none;
+    border-radius:8px;
+    font-size:18px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.contact-btn:hover{
+    background:#0099cc;
+    color:#fff;
+    box-shadow:0 0 15px #00d9ff;
+}
+/* feedback */
+/* Pop-up ka background (piche ka hissa dark karne ke liye) */
+.modal-overlay {
+    display: none; /* Shuru mein chhupa rahega */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Pop-up Box ka design */
+.modal-content {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    max-width: 400px;
+    width: 90%;
+}
+
+.modal-content h3 {
+    margin-top: 0;
+    color: #4CAF50;
+    font-size: 24px;
+}
+
+/* Close button ka design */
+.close-btn {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-size: 16px;
+}
+
+.close-btn:hover {
+    background: #45a049;
+}
+
